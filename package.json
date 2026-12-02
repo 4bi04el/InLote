@@ -1,0 +1,56 @@
+{
+  "name": "inlote",
+  "productName": "InLote",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Aplicativo local de templates e publicações em lote para Linux.",
+  "type": "module",
+  "main": "dist-electron/main.cjs",
+  "engines": {
+    "node": ">=22.12.0 <23 || >=24.0.0"
+  },
+  "scripts": {
+    "dev": "node scripts/dev.mjs",
+    "build": "npm run typecheck && vite build && node scripts/font-licenses.mjs && node scripts/build-electron.mjs",
+    "typecheck": "tsc --noEmit && tsc --noEmit -p tsconfig.node.json && tsc --allowJs --checkJs --noEmit --noImplicitAny false --target ES2022 --module NodeNext --moduleResolution NodeNext --skipLibCheck src/shared/desktop.d.ts scripts/smoke.mjs scripts/smoke-helpers.mjs scripts/rendering-smoke.mjs scripts/editor-smoke.mjs scripts/linked-content-smoke.mjs scripts/persistence-smoke.mjs scripts/library-smoke.mjs scripts/library-ui-smoke.mjs",
+    "start": "electron .",
+    "test": "vitest run",
+    "test:watch": "vitest",
+    "test:smoke": "node scripts/smoke.mjs",
+    "test:smoke:editor": "node scripts/smoke.mjs --scenario=editor",
+    "test:smoke:library": "node scripts/smoke.mjs --scenario=library",
+    "test:smoke:library:b2": "node scripts/smoke.mjs --scenario=library-ui",
+    "test:smoke:rendering": "node scripts/smoke.mjs --scenario=rendering",
+    "test:smoke:persistence": "node scripts/smoke.mjs --scenario=persistence",
+    "test:smoke:linked": "node scripts/smoke.mjs --scenario=linked",
+    "check": "npm run typecheck && npm test && npm run build"
+  },
+  "dependencies": {
+    "@fontsource-variable/cormorant-garamond": "5.3.0",
+    "@fontsource-variable/dm-sans": "5.3.0",
+    "@fontsource-variable/inter": "5.3.0",
+    "@fontsource-variable/lora": "5.3.0",
+    "@fontsource-variable/manrope": "5.3.0",
+    "@fontsource-variable/playfair-display": "5.3.0",
+    "konva": "10.9.0",
+    "react": "~19.2.0",
+    "react-dom": "~19.2.0",
+    "react-konva": "19.2.6",
+    "zod": "^4.0.0",
+    "zustand": "^5.0.0"
+  },
+  "devDependencies": {
+    "@playwright/test": "^1.56.0",
+    "@types/node": "^22.0.0",
+    "@types/react": "^19.2.0",
+    "@types/react-dom": "^19.2.0",
+    "electron": "^45.2.3",
+    "esbuild": "0.28.1",
+    "typescript": "~5.9.3",
+    "vite": "^8.0.0",
+    "vitest": "^4.0.0"
+  },
+  "allowScripts": {
+    "esbuild@0.28.1": true
+  }
+}

@@ -1,0 +1,23 @@
+{
+  "extends": "./tsconfig.json",
+  "compilerOptions": {
+    "types": [
+      "node"
+    ],
+    "lib": [
+      "ES2022",
+      "DOM"
+    ],
+    "noUnusedLocals": true
+  },
+  "include": [
+    "electron",
+    "tests",
+    "vite.config.ts",
+    "vitest.config.ts",
+    "src/domain",
+    "src/rendering",
+    "src/infrastructure",
+    "src/shared"
+  ]
+}

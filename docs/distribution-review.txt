@@ -1,0 +1,150 @@
+OS-05.10 — revisão final para distribuição do código-fonte
+Data: 2026-12-02
+Escopo: exclusivamente a cópia Open Source do InLote.
+
+DECISÃO
+Recomenda-se APROVAR a OS-06 para preparação do primeiro commit com os 130
+arquivos de docs/git-inventory.txt. Isso não aprova publicação de instaladores.
+Antes da divulgação pública do futuro repositório, habilitar e verificar o
+reporte privado do GitHub, suas notificações e o procedimento de triagem.
+Nenhum Git foi iniciado; não foram criados staging, commits ou remotes e nada
+foi publicado. O aplicativo original não foi acessado ou modificado.
+
+LICENÇA E TITULARIDADE
+LICENSE contém o texto integral MIT, com Copyright (c) 2026 4bi04el,
+conforme autorização expressa do titular na OS-05.10. Não foram encontrados
+avisos conflitantes de titularidade no código próprio examinado; isso não
+constitui verificação independente de identidade civil ou de cadeia de direitos.
+O corpo da licença foi comparado ao texto oficial da OSI, normalizando somente
+espaços e aspas tipográficas. Nenhuma condição foi adicionada ao LICENSE.
+Referência: https://opensource.org/license/mit
+A MIT do InLote abrange código e assets sintéticos próprios; fontes OFL e código
+de terceiros mantêm suas próprias licenças, copyrights e atribuições.
+
+ESTADO DO PRODUTO E DOCUMENTAÇÃO
+Alpha funcional; homologação no Linux Mint informada pelo titular na OS-05.10.
+Não foram fornecidos novos logs ou contagens dessa homologação. Nenhum resultado
+específico de cenário foi inferido. Registros históricos foram preservados e
+identificados como históricos em docs/verification.md.
+Geração em lote continua planejada, assim como integração da Biblioteca Local ao
+editor. Não há suporte homologado declarado para outros sistemas operacionais.
+SECURITY.md descreve o futuro fluxo Security > Advisories > Report a vulnerability,
+sem endereço pessoal, e registra a habilitação e a verificação como pendências.
+
+ARQUIVOS CRIADOS (3)
+LICENSE
+docs/git-inventory.txt
+docs/distribution-review.txt
+
+ARQUIVOS EXISTENTES MODIFICADOS (13)
+.gitignore
+CHANGELOG.md
+CONTRIBUTING.md
+README.md
+ROADMAP.md
+SECURITY.md
+docs/INSTALLATION.md
+docs/LIMITATIONS.md
+docs/SITE-CONTENT.md
+docs/USAGE.md
+docs/font-licenses.md
+docs/provenance-and-licenses.md
+docs/verification.md
+
+INVENTÁRIO E EXCLUSÕES
+Lista completa, ordenada e relativa à raiz: docs/git-inventory.txt (130 arquivos).
+A enumeração dos arquivos locais fora das exclusões coincide exatamente com a
+lista. O inventário inclui a si mesmo e este relatório. Não há links simbólicos
+entre os candidatos. Não é uma lista de staging nem autorização de publicação.
+O .gitignore foi ampliado e conferido por avaliação dos seus padrões simples
+contra todos os candidatos e 41 caminhos representativos de exclusão. Nenhum
+comando Git foi usado para essa avaliação. A exceção .env.example foi preservada;
+não existe um arquivo desse nome nesta cópia.
+Excluídos: node_modules, dist, dist-electron, test-results, relatórios de testes,
+logs, caches, perfis temporários, dados locais, bancos e seus arquivos auxiliares,
+backups, exportações particulares, credenciais, arquivos .env reais, configurações
+pessoais de IDE e diretórios privados de ferramentas. Dados/projetos particulares
+não foram encontrados entre os candidatos. O diretório .git foi inspecionado
+somente por enumeração, não contém arquivos e não integra o inventário; nenhum
+histórico do projeto original foi importado. .agents, .codex e .aws também não
+contêm arquivos e ficam excluídos. Permanecem fora do inventário os diretórios
+locais presentes: node_modules, dist, dist-electron e test-results.
+Scripts e fixtures sintéticas dos testes foram preservados, inclusive:
+- scripts/generate-synthetic-assets.py
+- src/assets/demo-landscape.png
+- tests/fixtures/library-test.png
+- tests/fixtures/library-test.jpg
+
+AVISOS DE TERCEIROS PRESERVADOS
+Seis LICENSE em licenses/fonts, byte a byte idênticos ao início da tarefa e aos
+pacotes @fontsource-variable 5.3.0 instalados: Inter, Manrope, DM Sans,
+Playfair Display, Cormorant Garamond e Lora. Copyrights, nomes reservados e texto
+OFL-1.1 foram preservados. Nenhum código de dependência instalada foi incorporado
+aos candidatos. Manifesto, lockfile e script de cópia de licenças não mudaram.
+O inventário de terceiros da OS-05.9 foi mantido em docs/provenance-and-licenses.md.
+
+PENDÊNCIAS PARA FUTUROS INSTALADORES
+1. Definir empacotamento e inventariar os arquivos e componentes efetivamente
+   distribuídos, inclusive bundles JavaScript, runtime Electron/Chromium e nativos.
+2. Consolidar copyrights e textos MIT/ISC/BSD e licenças/NOTICE Apache aplicáveis.
+3. Incluir os avisos do runtime Electron: LICENSE, LICENSES.chromium.html e demais
+   avisos exigidos pelo conteúdo efetivo. A MIT do pacote npm não basta.
+4. Incluir seis licenças OFL/copyrights e o manifesto das fontes incorporadas.
+5. Obter textos e atribuições upstream da versão exata para @esbuild/linux-x64,
+   @rolldown/binding-linux-x64-gnu e stackback, caso sejam redistribuídos, e revisar
+   variantes não instaladas caso integrem a distribuição.
+6. Cumprir obrigações MPL-2.0, inclusive acesso ao fonte dos arquivos cobertos,
+   caso componentes sob MPL sejam redistribuídos. Uso de ferramenta no build não
+   determina por si só que ela faça parte do instalador.
+7. Validar o instalador efetivo no sistema alvo; a homologação do aplicativo
+   informada no Linux Mint não é homologação de um instalador ainda inexistente.
+
+PRIVACIDADE E SEGREDOS
+Gitleaks 8.30.1, modo dir, configuração padrão, --redact e
+--ignore-gitleaks-allow: varredura de cópia temporária contendo exclusivamente os
+130 candidatos, sem histórico Git. Resultado: nenhum segredo encontrado.
+Revisão complementar de nomes/conteúdo: nenhum caminho pessoal de usuário,
+e-mail, identificador pessoal local, chave privada, token de padrão conhecido ou
+atribuição suspeita de credencial encontrado. URLs do lockfile são referências
+públicas de dependências/financiamento; URLs de loopback e domínios sintéticos
+usados nos testes não são credenciais. A identificação pública 4bi04el está
+presente por autorização. Atribuições de terceiros foram preservadas.
+Os três binários candidatos são imagens sintéticas verificadas pelo gerador;
+nenhuma imagem particular foi incluída. A revisão é limitada aos candidatos,
+não é auditoria completa de segurança nem garante ausência de todo segredo.
+
+VALIDAÇÕES EXECUTADAS
+- LICENSE: corpo MIT integral conferido com a referência oficial OSI.
+- 60 links Markdown conferidos; nenhum destino local ausente.
+- 21 URLs documentais externas consultadas: 13 acessíveis diretamente; oito URLs
+  de arquivos Fontsource no GitHub retornaram falha de cache da ferramenta.
+  Os oito arquivos correspondentes foram acessados em raw.githubusercontent.com.
+  Essas falhas não foram tratadas como evidência de links quebrados. Referências
+  a main/latest são mutáveis; versões locais/lockfile são a base da revisão.
+- Referências históricas a branches, perfis de teste, backups, AGENTS.md e builds
+  são registros de etapas anteriores, não arquivos prometidos para o commit.
+- python3 scripts/generate-synthetic-assets.py --check: aprovado, sem gravação.
+  Ambiente: zlib 1.3; Pillow 10.2.0; codec JPEG 8.0; libjpeg-turbo 2.1.5.
+  SHA-256 demo-landscape.png:
+  50950a4bd51e1a5891bbdca66d8609f25fbe0dbd25d2e93594578b8e030be31c
+  SHA-256 library-test.png:
+  17c29417d0de246b5b15f8e4ce610ddda0eecd1032f23c86742abbdef8f704ba
+  SHA-256 library-test.jpg:
+  2bab6717332ca8a5840b06f5504b8081113bd4f8dfd93aba7af196157f5f27cc
+- Exclusões: 41 cenários conferidos; nenhum candidato excluído pelos padrões.
+- Gitleaks e revisão complementar: nenhum achado de segredo/identificador privado.
+
+INTEGRIDADE DO CÓDIGO
+Snapshot SHA-256 obtido antes da edição: 127 arquivos fora dos diretórios locais
+excluídos. Destes, 114 permaneceram idênticos e 13 documentos/.gitignore mudaram;
+três arquivos documentais/legais foram criados, totalizando 130 candidatos.
+Os 101 arquivos protegidos (src, electron, scripts, tests, licenses, manifesto,
+lockfile, HTML e configurações) permaneceram byte a byte idênticos. Não houve
+mudanças em renderização, editor, biblioteca, Electron, testes ou assets.
+A suíte funcional, typecheck, build e smokes não foram repetidos nesta tarefa,
+pois os arquivos funcionais permaneceram inalterados.
+Fingerprint agregado dos 101 arquivos protegidos antes/depois (SHA-256 de linhas
+ordenadas caminho + NUL + hash hexadecimal + LF, codificadas em UTF-8):
+39c9bfa2e84ce3c4295729def758617ee35361c85e2ddb4d309b9d80701249a5
+SHA-256 de docs/git-inventory.txt:
+b966b415b7d6e0032d4433f83c12636d618f0f4593bc0bf065c739522e31a41b
